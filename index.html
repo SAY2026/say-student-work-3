@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Mathematics Topic 2: Arranging Numbers | Darasa la Pili | Tanzania Curriculum</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+      background: #f0f9f0;
+      color: #1e2f1e;
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -10px rgba(0, 32, 0, 0.15);
+      overflow: hidden;
+      border: 1px solid #c8e6c9;
+    }
+
+    /* header section with tanzania theme */
+    .hero {
+      background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+      color: white;
+      padding: 2rem 2rem 1.8rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.25rem;
+      font-weight: 700;
+    }
+
+    .hero h1 small {
+      font-size: 1rem;
+      font-weight: 400;
+      display: inline-block;
+      background: #ffb74d;
+      color: #1e2f1e;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+      font-family: monospace;
+    }
+
+    .subhead {
+      font-size: 1.15rem;
+      opacity: 0.92;
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .lang-badge {
+      background: rgba(255,255,240,0.2);
+      border-radius: 40px;
+      padding: 0.2rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      backdrop-filter: blur(2px);
+    }
+
+    /* language section toggler */
+    .lang-tabs {
+      display: flex;
+      background: #f1f8e9;
+      border-bottom: 2px solid #c5e1a5;
+      padding: 0.5rem 1rem 0;
+      gap: 0.5rem;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 40px 40px 0 0;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #2c5e2c;
+    }
+
+    .lang-btn.active {
+      background: white;
+      color: #1b5e20;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.05);
+      border-bottom: 3px solid #2e7d32;
+    }
+
+    .lang-btn:hover:not(.active) {
+      background: #dcedc8;
+    }
+
+    /* content grid layout */
+    .content-panels {
+      padding: 1.8rem 2rem 2rem;
+    }
+
+    .lang-panel {
+      display: none;
+      animation: fade 0.25s ease;
+    }
+
+    .lang-panel.active-panel {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(5px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* cards and sections */
+    .section-card {
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 4px 12px rgba(0, 20, 0, 0.05);
+      margin-bottom: 2rem;
+      border: 1px solid #e0f2e0;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: #e8f5e9;
+      padding: 0.9rem 1.5rem;
+      border-left: 8px solid #2e7d32;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: #1b4d1b;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .info-box {
+      background: #fef9e6;
+      border-radius: 20px;
+      padding: 1rem 1.4rem;
+      border-left: 5px solid #ffa000;
+    }
+
+    .learning-objective {
+      background: #e3f2fd;
+      border-radius: 20px;
+      padding: 1rem 1.4rem;
+    }
+
+    ul, ol {
+      padding-left: 1.5rem;
+      margin: 0.75rem 0;
+    }
+
+    li {
+      margin: 0.5rem 0;
+    }
+
+    .step-list {
+      list-style-type: decimal;
+      font-weight: 500;
+    }
+
+    .step-list li {
+      margin-bottom: 0.9rem;
+    }
+
+    .highlight {
+      background: #fff3e0;
+      padding: 0.2rem 0.4rem;
+      border-radius: 12px;
+      font-family: monospace;
+      font-weight: bold;
+      color: #bf360c;
+    }
+
+    .activity-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .activity-item {
+      background: #f9f7f3;
+      border-radius: 24px;
+      padding: 0.8rem 1rem;
+      flex: 1 1 200px;
+      border: 1px solid #e9dbbe;
+    }
+
+    .footer {
+      background: #f5f5f0;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.8rem;
+      border-top: 1px solid #d0e2c0;
+      color: #3a5a3a;
+    }
+
+    @media (max-width: 700px) {
+      .content-panels {
+        padding: 1rem;
+      }
+      .card-header {
+        font-size: 1.2rem;
+      }
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+      .lang-btn {
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    .badge-sub {
+      font-weight: normal;
+      font-size: 0.75rem;
+      background: #dcedbc;
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 50px;
+      margin-left: 8px;
+      color: #2c4b2c;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border: 1px dashed #c8e6c9;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>📐 MATHEMATICS · HESABATI · 数学 <small>Darasa la 2</small></h1>
+    <div class="subhead">
+      <span>🇹🇿 Tanzania Curriculum (Mtaala wa Tanzania)</span>
+      <span class="lang-badge">📘 Topic 2: Arranging Numbers</span>
+    </div>
+    <p style="margin-top: 12px; font-size: 0.95rem;">Kusongamisha Nambari | 数字排序 | From Smallest to Largest & Largest to Smallest</p>
+  </div>
+
+  <!-- Language Tabs: English / Swahili / Chinese -->
+  <div class="lang-tabs">
+    <button class="lang-btn active" data-lang="en">🇬🇧 English</button>
+    <button class="lang-btn" data-lang="sw">🇹🇿 Kiswahili</button>
+    <button class="lang-btn" data-lang="zh">🇨🇳 中文 (Chinese)</button>
+  </div>
+
+  <div class="content-panels">
+    <!-- ENGLISH PANEL -->
+    <div id="panel-en" class="lang-panel active-panel">
+      <div class="section-card">
+        <div class="card-header">🎯 Topic 2: Arranging Numbers (Kusongamisha Nambari)</div>
+        <div class="card-body">
+          <div class="grid-2col">
+            <div class="learning-objective">
+              <strong>📌 Learning Objectives</strong>
+              <ul>
+                <li>Arrange numbers from <strong>smallest to largest</strong> (ascending order).</li>
+                <li>Arrange numbers from <strong>largest to smallest</strong> (descending order).</li>
+                <li>Fill in missing numbers in a sequence.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <strong>🛠️ Teaching Aids & Materials</strong>
+              <ul>
+                <li>Number cards (1 to 100)</li>
+                <li>Number line chart (0–100)</li>
+                <li>Counters: stones, beads, maize grains</li>
+                <li>Missing-number board games</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="card-header">📖 Step-by-Step Lesson Procedure</div>
+        <div class="card-body">
+          <ol class="step-list">
+            <li><strong>Introduction (10 min) – Activate prior knowledge:</strong> Arrange pupils by height (shortest to tallest) or age. Ask: “Why did we put Yohana first?” Introduce the idea of order.</li>
+            <li><strong>Presentation (20 min):</strong>
+              <ul>
+                <li><span class="highlight">Smallest to Largest (Ascending):</span> Use numbers 4, 7, 2 → place 2, then 4, then 7. Chant: <em>“Small... big”</em>.</li>
+                <li><span class="highlight">Largest to Smallest (Descending):</span> 7, 4, 2 → Chant: <em>“Big... small”</em>.</li>
+              </ul>
+            </li>
+            <li><strong>Guided Group Practice (15 min):</strong> Give mixed number cards to small groups. First arrange ascending, then descending. Teacher circulates.</li>
+            <li><strong>Independent Practice (10 min):</strong> Fill missing numbers: e.g., 4, 5, __, 7, 8  and 20, 19, 18, __, 16 ; challenge: 12, 14, 16, __, 20.</li>
+            <li><strong>Conclusion & Assessment (5 min):</strong> Quick-fire: say three numbers and ask “which is largest?”. Clap once for smallest, twice for largest. Assign take-home: collect 5 objects at home and arrange them.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="card-header">🎉 Fun Enrichment Activities</div>
+        <div class="card-body">
+          <div class="activity-grid">
+            <div class="activity-item">🏃‍♂️ <strong>“Compare Race”</strong> – Teacher shows two numbers, pupils write > or < on slates.</div>
+            <div class="activity-item">🧑‍🤝‍🧑 <strong>“Human Number Line”</strong> – Each child holds a number card and arranges themselves in order.</div>
+            <div class="activity-item">📱 <strong>Digital games</strong> – Number sequencing apps / YouTube songs (Number Order Song).</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer">📚 Aligned with Tanzania Primary Syllabus (Darasa la Pili) | Competence-based approach</div>
+    </div>
+
+    <!-- SWAHILI PANEL -->
+    <div id="panel-sw" class="lang-panel">
+      <div class="section-card">
+        <div class="card-header">🎯 Mada ya 2: Kusongamisha Nambari</div>
+        <div class="card-body">
+          <div class="grid-2col">
+            <div class="learning-objective">
+              <strong>📌 Malengo Maalumu</strong>
+              <ul>
+                <li>Kupanga nambari kuanzia <strong>ndogo hadi kubwa</strong> (kupaa).</li>
+                <li>Kupanga nambari kuanzia <strong>kubwa hadi ndogo</strong> (kushuka).</li>
+                <li>Kujaza nambari zinazokosekana kwenye mfululizo.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <strong>🛠️ Vifaa vya Kufundishia</strong>
+              <ul>
+                <li>Kadi za nambari (1 hadi 100)</li>
+                <li>Chati ya mstari wa nambari (0–100)</li>
+                <li>Vitu vya kuhesabia: kokoto, shanga, mahindi</li>
+                <li>Mchezo wa ubao wenye namba zilizokosekana</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="card-header">📖 Hatua kwa Hatua Mbinu za Kufundishia</div>
+        <div class="card-body">
+          <ol class="step-list">
+            <li><strong>Utangulizi (Dakika 10):</strong> Wapange wanafunzi kwa urefu (mfupi hadi mrefu) au umri. Uliza: “Kwa nini tumempanga Yohana kwanza?” Wajenge dhana ya mpangilio.</li>
+            <li><strong>Uwasilishaji (Dakika 20):</strong>
+              <ul>
+                <li><span class="highlight">Ndogoni hadi Kubwani:</span> Tumia namba 4,7,2 → weka 2 kwanza, kisha 4, halafu 7. Piga kelele: <em>“NDOGO … MKUBWA”</em>.</li>
+                <li><span class="highlight">Kubwani hadi Ndogoni:</span> 7,4,2 → “MKUBWA … NDOGO”.</li>
+              </ul>
+            </li>
+            <li><strong>Mazoezi ya Kikundi (Dakika 15):</strong> Kila kikundi kadi tatu zilizochanganywa. Kwanza kupanga ndogo hadi kubwa, halafu kubwa hadi ndogo. Mwalimu anaongoza.</li>
+            <li><strong>Mazoezi ya Kujitegemea (Dakika 10):</strong> Wajaze namba zinazokosekana: 4,5,___,7,8 na 20,19,18,___,16. Changamoto: 12,14,16,___,20.</li>
+            <li><strong>Tathmini na Hitimisho (Dakika 5):</strong> Mwalimu anasema namba tatu. Uliza “Ipi ndogo?” Wanafunzi wapige makofi mara moja kwa ndogo, mara mbili kwa kubwa. Kazi nyumbani: watafute vitu 5 vya nyumbani na wavipange kwa mpangilio.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="card-header">🎉 Shughuli za Ziada za Kufurahisha</div>
+        <div class="card-body">
+          <div class="activity-grid">
+            <div class="activity-item">🏃‍♂️ <strong>“Mchezo wa Kulinganisha”</strong> – Mwalimu anaonyesha namba mbili, wanafunzi wanaandika > au < kwenye ubao wao.</div>
+            <div class="activity-item">🧑‍🤝‍🧑 <strong>“Mstari wa Binadamu”</strong> – Kila mtoto anashika kadi ya namba na kujipanga kwa mpangilio sahihi.</div>
+            <div class="activity-item">📱 <strong>TEHAMA (Video na nyimbo)</strong> – Nyimbo za kupanga namba (Number Order Song) au programu za kujaza nambari zilizokosekana.</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer">📘 Mtaala wa Tanzania, Darasa la Pili | Mbinu zinazozingatia umilisi</div>
+    </div>
+
+    <!-- CHINESE PANEL 中文 -->
+    <div id="panel-zh" class="lang-panel">
+      <div class="section-card">
+        <div class="card-header">🎯 第二主题：数字排序 (Kusongamisha Nambari)</div>
+        <div class="card-body">
+          <div class="grid-2col">
+            <div class="learning-objective">
+              <strong>📌 学习目标</strong>
+              <ul>
+                <li>将数字按 <strong>从小到大的顺序</strong> 排列（升序）。</li>
+                <li>将数字按 <strong>从大到小的顺序</strong> 排列（降序）。</li>
+                <li>填写数列中缺失的数字。</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <strong>🛠️ 教具与材料</strong>
+              <ul>
+                <li>数字卡片（1至100）</li>
+                <li>数轴挂图（0–100）</li>
+                <li>计数物品：石子、珠子、玉米粒</li>
+                <li>数字填空游戏板</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="card-header">📖 教学步骤 (分步指南)</div>
+        <div class="card-body">
+          <ol class="step-list">
+            <li><strong>导入 (10分钟):</strong> 按身高（矮到高）或年龄排队。提问：“为什么把Yohana排在第一？” 引入“顺序”概念。</li>
+            <li><strong>新知识呈现 (20分钟):</strong>
+              <ul>
+                <li><span class="highlight">从小到大 (升序):</span> 使用数字 4, 7, 2 → 先摆2，再4，最后7。一起喊：“小…大”。</li>
+                <li><span class="highlight">从大到小 (降序):</span> 7, 4, 2 → 喊：“大…小”。</li>
+              </ul>
+            </li>
+            <li><strong>小组合作练习 (15分钟):</strong> 每组发三张混合数字卡。先按升序排，再按降序排。老师巡回指导。</li>
+            <li><strong>独立练习 (10分钟):</strong> 填写缺失的数字：例 4,5,___,7,8 以及 20,19,18,___,16；挑战：12,14,16,___,20。</li>
+            <li><strong>总结与评估 (5分钟):</strong> 快速问答：说出三个数字，问“哪个最大/最小？” 拍手一次表示最小，两次表示最大。家庭作业：在家里找5件物品，按顺序排列。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="card-header">🎉 趣味拓展活动</div>
+        <div class="card-body">
+          <div class="activity-grid">
+            <div class="activity-item">🏃‍♂️ <strong>“比较赛跑”</strong> – 老师展示两个数字，学生在小黑板上写 > 或 < 。</div>
+            <div class="activity-item">🧑‍🤝‍🧑 <strong>“人体数轴”</strong> – 每个孩子拿一张数字卡片，自己按顺序排列成队。</div>
+            <div class="activity-item">📱 <strong>数字游戏 & 歌曲</strong> – 使用顺序排列APP或YouTube上的数字顺序儿歌。</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer">📚 基于坦桑尼亚国家课程标准 (二年级数学) | 能力本位教学</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // language switching logic
+  const btns = document.querySelectorAll('.lang-btn');
+  const panels = {
+    en: document.getElementById('panel-en'),
+    sw: document.getElementById('panel-sw'),
+    zh: document.getElementById('panel-zh')
+  };
+
+  function activateLanguage(lang) {
+    // hide all panels
+    Object.values(panels).forEach(panel => {
+      if(panel) panel.classList.remove('active-panel');
+    });
+    // show selected
+    if(panels[lang]) panels[lang].classList.add('active-panel');
+    // update button active style
+    btns.forEach(btn => {
+      const btnLang = btn.getAttribute('data-lang');
+      if(btnLang === lang) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const lang = btn.getAttribute('data-lang');
+      if(lang === 'en') activateLanguage('en');
+      else if(lang === 'sw') activateLanguage('sw');
+      else if(lang === 'zh') activateLanguage('zh');
+    });
+  });
+
+  // initially ensure only english active (already active in html but safe)
+  activateLanguage('en');
+</script>
+</body>
+</html>
